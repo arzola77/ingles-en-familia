@@ -1,7 +1,7 @@
-# Inglés para la chamba
+# Inglés en familia
 
-App web para practicar inglés básico y de fábrica platicando por voz. La app habla, explica en español qué contestar, escucha por el micrófono y responde hablando.
+App web para que toda la familia aprenda inglés hablando: niños, vida diaria y trabajo. La app habla, explica en español qué contestar, escucha por el micrófono y responde hablando.
 
-**Abrirla:** https://arzola77.github.io/ingles-para-la-chamba/ (en Chrome, con micrófono)
+**Abrirla:** https://arzola77.github.io/ingles-en-familia/ (en Chrome, con micrófono)
 
 Todo vive en `index.html`: diseño, frases y lógica. No necesita instalación ni usa IA de paga.
