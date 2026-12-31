@@ -20,3 +20,11 @@ La música y varios efectos los genera la propia app. Las grabaciones de animale
 - frog: "file0306_pond_frog_bird_3.wav" de maphill, http://www.freesound.org/people/maphill/sounds/187201/
 - bird: "Song thrush (pevchiy drozd)" de urupin, http://www.freesound.org/people/urupin/sounds/122616/
 - baby: "More baby noises..." de k3pp, http://www.freesound.org/people/k3pp/sounds/187207/
+
+## Publicar
+
+La página se publica desde la rama `gh-pages`. Después de cada cambio hay que subirlo a las dos ramas:
+
+```
+git push origin main main:gh-pages
+```
