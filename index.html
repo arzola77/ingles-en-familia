@@ -43,7 +43,9 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 .who{font-weight:600}.en{font:600 31px/1.12 "Barlow Condensed",sans-serif;margin:4px 0 0}
 .es{margin-top:8px}.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
 .task{font-size:21px;font-weight:600;line-height:1.3;margin-top:4px}.muted{color:var(--soft);font-size:16px}
-#mic{width:100%;min-height:72px;font-size:21px;background:var(--org);color:var(--on);margin-top:18px}
+#mic{background:var(--org);color:var(--on);flex:none;max-width:62%}.mrow{display:flex;gap:12px;align-items:center;margin-top:14px}.mrow .note{margin:0;flex:1}
+.snd{font-size:21px;line-height:1.3;margin-top:8px}.snd b{font-weight:600}
+.ask{background:var(--fill);border-radius:12px;padding:16px;margin-top:26px}.ask h2{font-size:27px}.ask form{margin-top:12px;flex-wrap:wrap}.ask input{flex:1 1 120px}#aMic{flex:1 1 100%;background:var(--org);color:var(--on)}#aMic.live{background:#b3261e;color:#fff}.ask .big{font:700 38px/1.08 "Barlow Condensed",sans-serif;margin:4px 0 0}#aOut{margin-top:16px}#aOut .row button,#aOld button{background:var(--bg)}#aOld{list-style:none;padding:0;margin:8px 0 0}#aOld button{width:100%;justify-content:flex-start;text-align:left;margin-top:8px;font-weight:400;display:block}
 #mic.live{background:#b3261e;color:#fff}
 .main{background:var(--ink);color:var(--bg)}
 form{display:flex;gap:10px;margin-top:14px}
@@ -51,12 +53,12 @@ input{flex:1;font:17px Barlow,system-ui,sans-serif;color:inherit;background:var(
 #res{margin-top:20px;padding:18px;background:var(--fill);border-radius:12px}
 #res h3.g{color:var(--ok)}#res h3.y{color:var(--mid)}#res h3.r{color:var(--bad)}
 .words{font-size:22px;font-weight:600;line-height:1.4;margin:8px 0}.words .n{color:var(--bad);text-decoration:underline;text-underline-offset:4px}.words .o{color:var(--ok)}
-.pic{font:700 130px/1 "Barlow Condensed",sans-serif;background:#fff;color:#1d1713;border-radius:16px;min-height:190px;margin-top:18px;display:grid;place-items:center;text-align:center;padding:16px}.pic.t{font-size:60px}
+.pic{font:700 104px/1 "Barlow Condensed",sans-serif;background:#fff;color:#1d1713;border-radius:16px;min-height:140px;margin-top:14px;display:grid;place-items:center;text-align:center;padding:16px}.pic.t{font-size:60px}
 .two{display:grid;grid-template-columns:1fr 1fr;margin-top:28px}.two.one{grid-template-columns:1fr}.two>*{min-height:64px}
 .kinds{display:grid;gap:10px;margin:14px 0}.kinds button{display:block;text-align:left;font-weight:400;padding:14px 16px}.kinds b{display:block;font-size:20px}
-.pic.sc{display:flex;gap:18px;justify-content:center;align-items:center;min-height:132px;padding:12px}.face{font-size:84px;display:inline-block}.face.on,.pic.on{animation:talk .45s ease-in-out infinite alternate}@keyframes talk{to{transform:translateY(-5px) rotate(3deg)}}
-.talks{display:flex;gap:10px;background:#ffe9d9;border-radius:18px;padding:12px 16px;font-size:44px;position:relative}.talks::before{content:"";position:absolute;left:-12px;top:50%;margin-top:-9px;border:9px solid transparent;border-left:0;border-right:13px solid #ffe9d9}.talks i{font-style:normal}
-.tiles{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;align-items:stretch}.tile{display:flex;flex-direction:column;justify-content:flex-end;gap:4px;padding:8px 12px;font-size:20px;color:inherit;opacity:1}.tile i{font:normal 38px/1.15 Barlow,sans-serif}.tile i:empty{display:none}.tile i.num{font:700 36px/1.2 "Barlow Condensed",sans-serif}.tile:disabled{cursor:default}
+.pic.sc{display:flex;gap:18px;justify-content:center;align-items:center;min-height:96px;padding:8px}.face{font-size:64px;display:inline-block}.face.on,.pic.on{animation:talk .45s ease-in-out infinite alternate}@keyframes talk{to{transform:translateY(-5px) rotate(3deg)}}
+.talks{display:flex;gap:10px;background:#ffe9d9;border-radius:18px;padding:8px 14px;font-size:36px;position:relative}.talks::before{content:"";position:absolute;left:-12px;top:50%;margin-top:-9px;border:9px solid transparent;border-left:0;border-right:13px solid #ffe9d9}.talks i{font-style:normal}
+.tiles{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;align-items:stretch}.tile{display:flex;flex-direction:column;justify-content:flex-end;gap:4px;padding:8px 12px;font-size:20px;color:inherit;opacity:1}.tile i{font:normal 30px/1.15 Barlow,sans-serif}.tile i:empty{display:none}.tile i.num{font:700 36px/1.2 "Barlow Condensed",sans-serif}.tile:disabled{cursor:default}
 .hop{animation:hop .5s}@keyframes hop{40%{transform:scale(1.12)}}
 #fest{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9}
 #np{display:block}#np input{width:100%}.tabs{display:grid;grid-template-columns:repeat(3,1fr);margin:30px 0 18px;border-bottom:3px solid var(--ink)}.tabs button{background:none;border-radius:8px 8px 0 0;padding:10px 4px}.tabs [aria-pressed=true]{background:var(--ink);color:var(--bg)}
@@ -82,31 +84,34 @@ summary{cursor:pointer;padding:12px 0;font-weight:600}#mic.talk{background:var(-
    <input id="npN" maxlength="20" aria-label="Nombre o apodo" placeholder="Nombre o apodo" autocomplete="off">
    <div class="kinds" id="npK"><button type="button" data-k="n"><b>Niño o niña</b>Vocales, abecedario, números y colores</button><button type="button" data-k="b"><b>Desde cero</b>Primeras palabras y vida diaria</button><button type="button" data-k="f"><b>Para el trabajo</b>Entrevistas, fallas y seguridad</button></div>
    <button type="button" id="npX">Cancelar</button></form>
-  <div id="menu"><div class="tabs" id="tabs"><button data-k="n">Niños</button><button data-k="b">Vida diaria</button><button data-k="f">Trabajo</button></div>
+  <div id="menu"><section class="ask"><h2>¿Cómo se dice en inglés?</h2><p class="muted">Pregúntame una palabra o una frase. Por ejemplo: «¿Cómo se dice edificio?»</p>
+    <form id="aF"><button type="button" id="aMic">🎤 Preguntar</button><input id="aT" maxlength="200" aria-label="Escribe en español lo que quieres saber decir" placeholder="O escríbelo" autocomplete="off"><button class="main">Ver</button></form>
+    <p class="note" id="aMsg" role="status"></p><div id="aOut" hidden aria-live="polite"></div>
+    <details id="aHist" hidden><summary>Lo que ya preguntaste</summary><ul id="aOld"></ul></details></section>
+   <div class="tabs" id="tabs"><button data-k="n">Niños</button><button data-k="b">Vida diaria</button><button data-k="f">Trabajo</button></div>
    <div class="row rate" id="mode"><button data-m="1">Con ayuda</button><button data-m="0">Yo solo</button></div>
    <p class="muted" id="modeP" style="margin:10px 0 26px"></p>
    <div id="lists"></div>
    <p class="note" id="papas" hidden>Para papás: acompañen a sus hijos y den ustedes el permiso del micrófono. <a id="waP" target="_blank" rel="noopener">Mandar su opinión por WhatsApp</a></p>
    <div class="row rate"><button id="mus"></button><button id="snd"></button></div>
    <p class="note"><button id="del">Quitar este perfil</button></p></div>
-  <p class="note">Versión de prueba. La luz indica si el celular entendió tus palabras; no califica tu acento. Al hablar, el navegador puede mandar tu voz a su propio servicio para pasarla a texto. Esta app no la guarda.</p></div>
+  <p class="note">Versión de prueba. La luz indica si el celular entendió tus palabras; no califica tu acento. Al hablar, el navegador puede mandar tu voz a su propio servicio para pasarla a texto. Esta app no la guarda. Las preguntas de «¿Cómo se dice?» se traducen dentro de tu celular; puede equivocarse en frases largas.</p></div>
 </main>
 
 <main id="play" hidden>
  <div class="top"><div class="in">
   <div class="bar"><button id="quit">Salir</button><div class="track"><i id="prog"></i></div><span id="step"></span><button id="mus2"><span aria-hidden="true">🎵</span></button></div>
   <div class="pic" id="pic" aria-hidden="true" hidden></div>
-  <div class="say"><div><p class="who" id="who"></p><p class="en" id="en" lang="en"></p><p class="es" id="es" hidden></p>
+  <div class="say"><div><p class="who" id="who"></p><p class="en" id="en" lang="en"></p><p class="snd" id="qP">Suena así: <b></b></p><p class="es" id="es" hidden></p>
    <div class="row"><button id="hear">Escuchar</button><button id="slow">Más lento</button><button id="trad">Traducir</button></div></div>
    <div class="tower sm" id="tower" aria-hidden="true"><i class="cap"></i><i class="lamp r"></i><i class="lamp y"></i><i class="lamp g"></i><i class="pole"></i><i class="foot"></i></div></div>
  </div></div>
  <div class="in">
   <p class="muted" id="sub"></p><p class="task" id="task"></p>
   <div class="tiles" id="tiles"></div>
+  <div id="guide" hidden><p class="words" id="gEn" lang="en" hidden></p><p class="snd">Suena así: <b id="gP"></b></p></div>
+  <div class="mrow"><button id="mic">Tocar para hablar</button><p class="note" id="msg" role="status"></p></div>
   <p class="note" id="tip"></p>
-  <div id="guide" hidden><p class="words" id="gEn" lang="en" hidden></p><p>Suena así: <b id="gP"></b></p></div>
-  <button id="mic">Tocar para hablar</button>
-  <p class="note" id="msg" role="status"></p>
   <details id="typ"><summary>Prefiero escribir</summary><form id="f"><input id="txt" aria-label="Escribe tu respuesta en inglés" placeholder="O escríbelo aquí" autocomplete="off" autocapitalize="off" lang="en"><button>Revisar</button></form></details>
   <div class="row"><button id="help">Ver la respuesta</button></div>
   <div id="res" hidden aria-live="polite"></div>
@@ -344,28 +349,28 @@ function halt(){flow++;quiet=false;mouth(false);stopRec();if(syn)syn.cancel()}
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;let rec=null;
 const TYPE=' Mientras, puedes escribir tu respuesta.';
 function stopRec(){if(rec){const r=rec;rec=null;try{r.abort()}catch(e){}}micOff()}
-function micOff(){label('Tocar para hablar')}
+function micOff(){label('Tocar para hablar');aLabel('🎤 Preguntar')}
 function label(t,c=''){$('mic').className=c;$('mic').textContent=t}
 const ERR={'not-allowed':'El micrófono está bloqueado. Dale permiso en Chrome y toca el botón.','service-not-allowed':'Aquí no se permite el micrófono. Ábrela en Chrome.','audio-capture':'No encontré un micrófono.','network':'Falló la conexión a internet. Revisa tu señal y toca el botón.'};
 // Abre el micrófono una vez. Devuelve {says}, {none} o {err}
-function hearOnce(){return new Promise(done=>{
+function hearOnce(lang='en-US',ui=label,tell=t=>$('msg').textContent=t){return new Promise(done=>{
  if(!SR)return done({err:'El micrófono no funciona aquí. Ábrela en Chrome.'});
- const r=rec=new SR();r.lang='en-US';r.interimResults=true;r.maxAlternatives=5;let out={none:true},last='';
- r.onresult=e=>{const x=e.results[e.results.length-1];last=x[0].transcript;if(rec===r)$('msg').textContent='Escuché: '+last;if(x.isFinal)out={says:[...x].map(a=>a.transcript)}};
+ const r=rec=new SR();r.lang=lang;r.interimResults=true;r.maxAlternatives=5;let out={none:true},last='';
+ r.onresult=e=>{const x=e.results[e.results.length-1];last=x[0].transcript;if(rec===r)tell('Escuché: '+last);if(x.isFinal)out={says:[...x].map(a=>a.transcript)}};
  r.onerror=e=>{if(ERR[e.error])out={err:ERR[e.error]}};
  r.onend=()=>{if(rec===r){rec=null;micOff()}if(out.none&&last)out={says:[last]};done(out)};
- try{r.start();label('Te escucho, habla ahora','live')}catch(e){rec=null;micOff();done({err:'No se pudo abrir el micrófono. Toca el botón otra vez.'})}})}
+ try{r.start();ui('Te escucho','live')}catch(e){rec=null;micOff();done({err:'No se pudo abrir el micrófono. Toca el botón otra vez.'})}})}
 // Escucha, contesta con voz y sigue sola
 async function listen(){
- halt();const me=flow,on=()=>me===flow;let quiet=0;
+ halt();const me=flow,on=()=>me===flow;let none=0;
  while(on()){
   $('msg').textContent='';quiet=true;await wait(250);if(!on())return;
   const h=await hearOnce();if(!on())return;quiet=false;
   if(h.err){$('msg').textContent=h.err;$('typ').open=true;return}
   if(h.none){
-   if(++quiet>2){$('msg').textContent='Hago una pausa. Toca el botón cuando quieras seguir.';return}
+   if(++none>2){$('msg').textContent='Hago una pausa. Toca el botón cuando quieras seguir.';return}
    $('msg').textContent='No te escuché.';label('Espera tantito','talk');await es('No te escuché. Dilo otra vez.');continue}
-  quiet=0;const c=answer(h.says);label('Espera tantito','talk');
+  none=0;const c=answer(h.says);label('Espera tantito','talk');
   if(c==='g'){await es(GOOD[k%GOOD.length]);if(on()){await wait(300);if(on())next()}return}
   if(++tries>=(cur.v?2:3)){await es(cur.v?'¡Buen intento! Vamos con la que sigue.':'No te preocupes, esa la repasamos al final. Vamos con la que sigue.');if(on())next();return}
   await es(c==='y'?'Casi. Se dice así:':'Todavía no. Se dice así:');if(!on())return;
@@ -379,9 +384,68 @@ async function talk(){
  else if(db.guide)steps.push(()=>es('Te dijo: '+q[1]),()=>es(q[2]+' Se dice así:'),()=>say(q[3][0],'en-US',.75),()=>es('Ahora tú.'));
  else steps.push(()=>es(q[2]));
  if(!k&&OPEN[cur.id])steps.unshift(()=>fx(OPEN[cur.id]));
- label('Te estoy hablando. Toca para contestar ya','talk');
+ label('Contestar ya','talk');
  for(const f of steps){await f();if(!on())return}
  listen()}
+
+// ---- cómo suena una frase en inglés, escrito como se lee en español ----
+const PR={"a":"a","about":"abáut","afternoon":"afternún","again":"aguén","alarm":"alárm","allergic":"aléryik","an":"an","ana":"ána","and":"and","any":"éni","anybody":"énibodi","anything":"énizing","are":"ar","at":"at","away":"auéi","bad":"bad","bag":"bag","before":"bifór","birthday":"bérzdei","breakfast":"brécfast","call":"col","can":"can","card":"card","cash":"cash","change":"chéinch","check":"chek","course":"cors","day":"déi","days":"déis","did":"did","do":"du","doing":"dúing","dollars":"dálers","drink":"dringk","else":"els","english":"ínglish","enjoy":"enyói","enough":"ináf","everything":"évrizing","experience":"ixpíriens","fever":"fíver","finish":"fínish","five":"fáiv","fix":"fix","fixture":"fíxcher","food":"fud","for":"for","free":"fri","friday":"fráidi","from":"from","gas":"gas","get":"guet","glasses":"gláses","go":"góu","goal":"góul","going":"góuing","good":"gud","great":"gréit","happened":"jápend","has":"jas","have":"jav","hello":"jelóu","help":"jelp","here":"jir","hey":"jéi","hi":"jái","homework":"jóumuerk","how":"jáu","hurt":"jert","i":"ái","is":"is","it":"it","job":"yab","key":"ki","later":"léiter","left":"left","like":"láik","line":"láin","live":"láiv","lock":"lak","lost":"lost","machine":"mashín","maintenance":"méintenans","many":"méni","married":"mérid","material":"matíriol","math":"maz","me":"mi","measure":"mésher","meet":"mit","minutes":"mínots","morning":"mórning","name":"néim","need":"nid","next":"next","nice":"náis","night":"náit","nights":"náits","no":"nóu","now":"náu","number":"námber","of":"ov","off":"of","okay":"oukéi","old":"óuld","on":"an","one":"uán","or":"or","order":"órder","out":"áut","part":"part","parts":"parts","people":"pípol","phone":"fóun","pill":"pil","please":"plis","problem":"práblem","problems":"práblems","questions":"cuéschons","ready":"rédi","reservation":"reservéishon","run":"ran","running":"ráning","safety":"séifti","screen":"scrin","see":"si","sensor":"sénser","seven":"séven","she":"shi","shift":"shift","sick":"sik","size":"sáis","speak":"spik","start":"start","station":"stéishon","stay":"stéi","stop":"stap","straight":"stréit","strengths":"strengczs","student":"stúdent","sure":"shur","swap":"suap","take":"téik","tell":"tel","telling":"téling","ten":"ten","thank":"zangk","thanks":"zangx","that":"dat","the":"da","them":"dem","there":"der","they":"déi","this":"dis","time":"táim","to":"tu","today":"todéi","tomorrow":"tomárou","turn":"tern","twenty":"tuénti","twice":"tuáis","want":"uant","was":"uás","we":"ui","wearing":"uéring","welcome":"uélcom","what":"uat","when":"uen","where":"uer","who":"ju","why":"uái","with":"uíd","work":"uerk","would":"wud","wrong":"rong","yes":"yes","you":"yu","your":"yor","zero":"sírou","two":"tu","three":"zri","four":"for","six":"six","eight":"éit","nine":"náin","eleven":"iléven","twelve":"tuelv","thirteen":"zértín","fourteen":"fórtín","fifteen":"fiftín","sixteen":"sixtín","seventeen":"séventín","eighteen":"eitín","nineteen":"náintín","thirty":"zérdi","forty":"fórti","fifty":"fífti","sixty":"síxti","seventy":"séventi","eighty":"éiti","ninety":"náinti","hundred":"jándred"};
+let PX=null; // diccionario grande; se baja al hacer la primera pregunta
+const guess=w=>w.replace(/tion\b/g,'shon').replace(/igh/g,'ai').replace(/ee|ea/g,'i').replace(/oo/g,'u').replace(/ph/g,'f').replace(/th/g,'z').replace(/ck/g,'k').replace(/^wh?/,'u').replace(/h/g,(m,i,t)=>/[csz]/.test(t[i-1]||'')?'h':'j').replace(/([^aeiou])e$/,'$1');
+function pron1(w){const f=x=>PR[x]||PX&&PX.get(x);let p=f(w);if(p)return p;
+ for(const[e,t]of[["'s",'s'],['s','s'],['ing','ing'],['ed','d'],['ly','li']])if(w.endsWith(e)&&(p=f(w.slice(0,-e.length))))return p+t;
+ return guess(w)}
+const pron=t=>t.toLowerCase().replace(/[’`]/g,"'").replace(/\d+/g,n=>n.length<4?num(+n):[...n].map(x=>num(+x)).join(' ')).replace(/[^a-z', -]|(^|\s)'|'(?=\s|$)/g,' ').split(/[\s-]+/).map(w=>{const c=w.endsWith(',')?',':'';w=w.replace(/[,]/g,'');return w?pron1(w)+c:''}).filter(Boolean).join(' ').replace(/,$/,'');
+
+// ---- "¿cómo se dice...?": traductor de Firefox (Bergamot), trabaja dentro del celular ----
+const MX={chamba:'Job',jale:'Job',gafete:'ID badge',calentura:'Fever',troca:'Pickup truck',montacargas:'Forklift','ahorita vengo':"I'll be right back",ahorita:'Right now',provecho:'Enjoy your meal','buen provecho':'Enjoy your meal',mande:'Excuse me?','qué onda':"What's up?",'de nada':"You're welcome",banqueta:'Sidewalk',popote:'Straw',maquiladora:'Assembly plant',aguinaldo:'Christmas bonus',finiquito:'Severance pay',checador:'Time clock','tiempo extra':'Overtime',quincena:'Two-week pay period',abonos:'Installments',enganche:'Down payment','meses sin intereses':'Interest-free installments',mueblería:'Furniture store',tianguis:'Street market',tarima:'Pallet',desarmador:'Screwdriver',balero:'Bearing',refacción:'Spare part',refacciones:'Spare parts',tortillería:'Tortilla shop',llave:'Key','llave de agua':'Faucet',cobija:'Blanket',lonche:'Lunch',gracias:'Thank you',hola:'Hello',adiós:'Goodbye',sí:'Yes',no:'No'};
+// Palabras de México que el traductor no conoce
+const SW={gafete:'credencial',gafetes:'credenciales',chamba:'trabajo',chambear:'trabajar',jale:'trabajo',troca:'camioneta',trocas:'camionetas',calentura:'fiebre',lonche:'almuerzo',cuate:'amigo',cuates:'amigos',plática:'conversación',platicar:'hablar',platicando:'hablando',desarmador:'destornillador',chavo:'muchacho',chava:'muchacha',popote:'pajita',mueblería:'tienda de muebles',ahorita:'ahora mismo',refacción:'pieza de repuesto',refacciones:'piezas de repuesto'};
+// Quita "¿cómo se dice ... en inglés?" y deja solo lo que quiere saber
+const only=t=>{let x=t.trim().replace(/[¿?¡!"«»]/g,'').replace(/\s+/g,' ').replace(/[.,]+$/,'');const o=x;
+ x=x.replace(/^(?:(?:oye|hola|bueno|a ver|y|pues|dime|quiero saber|me puedes decir|puedes decirme)[, ]+)*(?:c[oó]mo (?:se |le |les |lo |la )?(?:puedo |puede |debo )?(?:dice|dicen|digo|diría|decir|pronuncia|llama|escribe)(?: en inglés)?|qué es|di|traduce|tradúceme)[:, ]+/i,'').replace(/[, ]+en inglés$/i,'').replace(/^(?:la palabra|la frase|eso de) /i,'').trim();
+ return x||o};
+// "cayendo una pelota" -> "una pelota cayendo": así el inglés sale al derecho
+const turnIt=x=>x.replace(/^(cayendo|cayéndose|saliendo|entrando|llegando|corriendo|volando|caminando|brincando|saltando|durmiendo|llorando|bailando|nadando|subiendo|bajando|flotando|girando|rodando|temblando|ladrando)((?: se)?) ((?:una?|el|la|los|las|unos|unas|mis?|tus?|sus?|este|esta|ese|esa|dos|tres|muchos|muchas) [^ ]+)/i,'$3 $1$2');
+const cap1=s=>s&&s[0].toUpperCase()+s.slice(1);
+let mt=null,mtOk=false;
+async function grab(f,tell){const u=new URL('traductor/'+f,location.href).href;let c=null;try{c=await caches.open('traductor1');const h=await c.match(u);if(h)return new Uint8Array(await h.arrayBuffer())}catch(e){}
+ const r=await fetch(u);if(!r.ok)throw Error(f);const rd=r.body.getReader(),a=[];let n=0;for(;;){const{done,value}=await rd.read();if(done)break;a.push(value);n+=value.length;tell(value.length)}
+ const b=new Uint8Array(n);let o=0;for(const x of a){b.set(x,o);o+=x.length}try{if(c)await c.put(u,new Response(b))}catch(e){}return b}
+const open1=async b=>b[0]===31&&b[1]===139?new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer():b.buffer;
+function loadMt(){return mt=mt||(async()=>{
+ let got=0;const TOT=16183288,tell=n=>{got+=n;if(!rec)$('aMsg').textContent='Preparando el traductor, solo la primera vez: '+Math.min(99,got/TOT*100|0)+'%'};
+ const w=new Worker(new URL('traductor/translator-worker.js',location.href)),wt=new Map();let id=0;
+ w.onmessage=({data:d})=>{const p=wt.get(d.id);wt.delete(d.id);if(p)d.error?p[1](Error(d.error.message)):p[0](d.result)};w.onerror=()=>{for(const p of wt.values())p[1](Error('worker'));wt.clear()};
+ const call=(name,...args)=>new Promise((a,b)=>{wt.set(++id,[a,b]);w.postMessage({id,name,args})});
+ try{const[,px,...m]=await Promise.all([call('initialize',{cacheSize:0}),grab('pron.txt',tell),...['modelo.gz','lex.gz','vocab.gz'].map(f=>grab(f,tell).then(open1))]);
+  PX=new Map(new TextDecoder().decode(px).split('\n').map(l=>{const i=l.indexOf(' ');return[l.slice(0,i),l.slice(i+1)]}));
+  await call('loadTranslationModel',{from:'es',to:'en'},{model:m[0],shortlist:m[1],vocabs:[m[2]],qualityModel:null});mtOk=true;
+  return async l=>(await call('translate',{models:[{from:'es',to:'en'}],texts:l.map(text=>({text,html:false}))})).map(x=>x.target.text)}
+ catch(e){w.terminate();mt=null;throw e}})()}
+const known=x=>{const k=x.toLowerCase();return Object.hasOwn(MX,k)?MX[k]:''};
+async function translate(x){
+ const k=known(x);if(k){if(!PX)try{await loadMt()}catch(e){}return k}
+ const go=await loadMt(),y=turnIt(x.split(' ').map(w=>Object.hasOwn(SW,w.toLowerCase())?SW[w.toLowerCase()]:w).join(' ')),q=/^(qué|quién|cuánt|cuánd|dónde|cómo|cuál|por qué)/i.test(y)?'¿'+cap1(y)+'?':cap1(y)+'.';
+ const r=(await go([q,y])).map(t=>t.replace(/^[-–\s]+/,'').trim()),same=t=>!t||t.replace(/\W/g,'').toLowerCase()===x.replace(/\W/g,'').toLowerCase();
+ let t=same(r[0])&&!same(r[1])?r[1]:r[0];return cap1(t.replace(/\.$/,''))}
+let last1='';
+const aLabel=(t,c='')=>{$('aMic').className=c;$('aMic').textContent=t};
+// Solo dice el inglés en voz alta; lo demás se lee
+function answerAsk(es1,en1,talk1=true){last1=en1;const O=$('aOut'),el=(t,c,x)=>{const e=document.createElement(t);e.className=c;e.textContent=x;return e};
+ const s=el('p','snd','Suena así: ');s.append(el('b','',pron(en1)));const b=el('p','big',en1);b.lang='en';const r=el('div','row','');r.innerHTML='<button data-a="hear">Escuchar otra vez</button><button data-a="slow">Más lento</button>';
+ O.replaceChildren(el('p','muted','Me preguntaste: '+es1),b,s,r);O.hidden=false;if(talk1)speak(en1,.85)}
+async function ask(t){
+ const me=flow,x=only(t);$('aT').value='';$('aOut').hidden=true;$('aMsg').textContent='Un momento…';
+ try{const e=await translate(x);if(me!==flow){$('aMsg').textContent='';return}if(!e)throw Error('vacío');
+  $('aMsg').textContent='';answerAsk(x,e);db.ask=[[x,e],...(db.ask||[]).filter(a=>a[0]!==x)].slice(0,20);save();old()}
+ catch(e){if(me===flow)$('aMsg').textContent=navigator.onLine===false?'No hay internet. La primera vez se necesita para bajar el traductor.':'No pude traducirlo. Inténtalo otra vez o dilo con otras palabras.'}}
+async function askVoice(){
+ if(rec)return halt();
+ halt();const me=flow;$('aOut').hidden=true;$('aMsg').textContent='Di en español lo que quieres saber.';loadMt().catch(()=>{});
+ await wait(200);if(me!==flow)return;const h=await hearOnce('es-MX',aLabel,t=>$('aMsg').textContent=t);if(me!==flow)return;
+ if(h.err||h.none){$('aMsg').textContent=h.err||'No te escuché. Toca el botón y dilo otra vez.';return}ask(h.says[0])}
+function old(){const l=db.ask||[];$('aHist').hidden=!l.length;$('aOld').replaceChildren(...l.map((a,i)=>{const li=document.createElement('li'),b=document.createElement('button'),s=document.createElement('b');b.dataset.i=i;s.textContent=a[1];b.append(a[0]+': ',s);li.append(b);return li}))}
 
 // ---- música y sonidos ----
 let ac=null,mg=null,sg=null,quiet=false,talking=false,buf={},nextT=0,beat=0;
@@ -450,7 +514,7 @@ function home(){
  const none=!all.p.length;$('np').hidden=!none;$('npX').hidden=none;$('who1').hidden=$('menu').hidden=none;
  $('people').replaceChildren(...all.p.map((x,i)=>{const b=document.createElement('button');b.textContent=x.n;b.dataset.i=i;b.setAttribute('aria-pressed',x===db);return b}));
  const add=document.createElement('button');add.textContent='Agregar persona';add.dataset.i='+';$('people').append(add);
- lists();knobs();show('home')}
+ lists();knobs();old();show('home')}
 const row=s=>`<li><button data-s="${s.id}"><span><h3>${s.n}</h3><span>${s.d}</span></span><span class="score">${s.id in db.best?db.best[s.id]+' de '+s.t.length:'Empezar'}</span></button></li>`;
 const block=(t,p,l)=>`<h2>${t}</h2><p class="muted">${p}</p><ul class="list">${l.map(row).join('')}</ul>`;
 function lists(){
@@ -469,7 +533,7 @@ function turn(){
  $('step').textContent=(k+1)+' de '+cur.t.length;$('prog').style.width=k/cur.t.length*100+'%';
  $('who').textContent=cur.w;$('en').textContent=q[0];$('es').textContent=q[1];$('es').hidden=!db.guide;$('trad').textContent=db.guide?'Ocultar':'Traducir';
  $('guide').hidden=!db.guide;$('gEn').textContent=q[3][0];$('gP').textContent=q[4];$('typ').open=false;
- const v=q[5],P=$('pic');P.hidden=false;P.style.background='';$('tiles').hidden=$('tip').hidden=!!v;if(!v){P.className='pic sc';P.innerHTML=scene(q);$('tiles').innerHTML=tiles(q[3][0],!db.guide);$('tip').textContent=db.guide?'Toca una palabra para oírla sola.':'Los dibujos son una pista.'}
+ const v=q[5],P=$('pic'),sp=v?q[4]:pron(q[0]);$('qP').hidden=!sp||!!v&&!db.guide;$('qP').lastChild.textContent=sp;P.hidden=false;P.style.background='';$('tiles').hidden=$('tip').hidden=!!v;if(!v){P.className='pic sc';P.innerHTML=scene(q);$('tiles').innerHTML=tiles(q[3][0],!db.guide);$('tip').textContent=db.guide?'Toca una palabra para oírla sola.':'Los dibujos son una pista.'}
  if(v){const col=v[0]==='#';P.textContent=col?'':v;P.style.background=col?v:'';P.className='pic'+(v.length>4&&!col?' t':'');$('guide').hidden=true;if(!db.guide)$('en').textContent='¿Cómo se dice?'}
  $('hear').hidden=$('slow').hidden=!!v&&!db.guide;$('trad').hidden=!!v&&!db.guide;if(v)$('es').hidden=false;$('sub').textContent=v?(db.guide?'Escucha y repite:':'Tu turno:'):'Contéstale en inglés:';
  $('task').textContent=q[2];$('txt').value='';$('msg').textContent='';$('res').hidden=true;$('help').hidden=db.guide;$('tower').dataset.on='';
@@ -481,7 +545,7 @@ const win=()=>{fx('good');party(k%2?'side':'stars');const f=$('pic');f.classList
 // Con una palabra basta: los celulares batallan para oír letras sueltas y voces de niños
 function answerWord(q,says){
  model=q[0];const ok=says.some(x=>{const w=' '+norm(x).join(' ')+' ';return q[6].some(a=>w.includes(' '+a+' '))}),c=ok?'g':'y';if(ok)win();else fx('again');
- $('en').textContent=q[0];paint(`<h3 class="${c}">${ok?'¡Muy bien!':'Casi, escúchala otra vez'}</h3><p class="words" lang="en">${q[0]}</p><p>${q[1]} Suena así: <b>${q[4]}</b></p>`,c);return c}
+ $('en').textContent=q[0];$('qP').hidden=false;paint(`<h3 class="${c}">${ok?'¡Muy bien!':'Casi, escúchala otra vez'}</h3><p class="words" lang="en">${q[0]}</p><p>${q[1]} Suena así: <b>${q[4]}</b></p>`,c);return c}
 function answer(says){
  const q=cur.t[k];if(q[5])return answerWord(q,says);const r=judge(says,q[3]);model=r.c==='r'?q[3][0]:r.target;
  // Solo cuenta como lograda si la dijo sin ver la respuesta
@@ -516,7 +580,9 @@ $('quit').onclick=$('toHome').onclick=()=>go('');
 $('more').onclick=()=>go(following.id);$('again').onclick=()=>start(cur.id);
 $('hear').onclick=()=>speak(cur.t[k][0]);$('slow').onclick=()=>speak(cur.t[k][0],.6);
 $('trad').onclick=()=>{const h=$('es').hidden=!$('es').hidden;$('trad').textContent=h?'Traducir':'Ocultar'};
-$('mic').onclick=listen;$('help').onclick=()=>{halt();help()};$('txt').onfocus=halt;
+$('mic').onclick=listen;$('aMic').onclick=askVoice;$('aF').onsubmit=e=>{e.preventDefault();const v=$('aT').value.trim();if(v){halt();$('aT').blur();ask(v)}};$('aT').onfocus=halt;
+$('aOut').onclick=e=>{const a=e.target.dataset.a;if(a)speak(last1,a==='slow'?.55:.9)};$('aOld').onclick=e=>{const b=e.target.closest('[data-i]');if(b){const x=db.ask[b.dataset.i];halt();answerAsk(x[0],x[1]);$('aOut').scrollIntoView({block:'nearest'})}};
+$('help').onclick=()=>{halt();help()};$('txt').onfocus=halt;
 $('f').onsubmit=e=>{e.preventDefault();const v=$('txt').value.trim();if(!norm(v).length)return;halt();$('msg').textContent='';$('txt').blur();answer([v])};
 $('res').onclick=e=>{const a=e.target.dataset.a;if(a==='next')next();else if(a)speak(model,a==='slow'?.55:.95)};
 const flip=k=>{all[k]=!on1(k);save();knobs()};$('mus').onclick=$('mus2').onclick=()=>flip('mus');$('snd').onclick=()=>flip('snd');
@@ -532,7 +598,7 @@ $('np').onsubmit=e=>e.preventDefault();$('npX').onclick=home;
 $('npK').onclick=e=>{const b=e.target.closest('button');if(!b)return;const n=$('npN').value.trim()||{n:'Peque',b:'Yo',f:'Yo'}[b.dataset.k];db=fresh(n,b.dataset.k);all.p.push(db);all.i=all.p.length-1;tab=db.k;$('npN').blur();save();home()};
 $('del').onclick=()=>{if(!sure){sure=true;$('del').textContent='Se borra su avance. Toca otra vez para quitarlo';return}all.p.splice(all.p.indexOf(db),1);all.i=0;db=all.p[0]||fresh('','b');tab=db.k;save();home()};
 $('waP').href='https://wa.me/?text='+encodeURIComponent('Mi hijo o hija probó la app Inglés en familia.\n¿Le gustó?: \n¿Qué le falta?: ');
-document.addEventListener('visibilitychange',()=>{if(document.hidden&&!$('play').hidden){halt();$('msg').textContent='En pausa. Toca el botón para seguir.'}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&$('play').hidden)halt();else if(document.hidden){halt();$('msg').textContent='En pausa. Toca el botón para seguir.'}});
 $('warn').hidden=!!SR&&self===top;
 route();
 }

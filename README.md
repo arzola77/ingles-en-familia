@@ -28,3 +28,12 @@ La página se publica desde la rama `gh-pages`. Después de cada cambio hay que 
 ```
 git push origin main main:gh-pages
 ```
+
+## ¿Cómo se dice?
+
+El recuadro de preguntas traduce dentro del celular, sin servicio de paga. Los archivos están en `traductor/` y se bajan una sola vez (unos 18 MB) al hacer la primera pregunta:
+
+- Motor: [Bergamot](https://github.com/browsermt/bergamot-translator) 0.4.9 y el modelo español-inglés de Firefox Translations, licencia MPL-2.0. Sin cambios; el modelo está comprimido.
+- `pron.txt`: pronunciación escrita como se lee en español, generada a partir de [CMUdict](https://github.com/cmusphinx/cmudict) (ver `LICENSE-cmudict.txt`).
+
+Las palabras de México que el traductor no conoce se agregan en `MX` (respuesta fija) y `SW` (sinónimo) dentro de `index.html`.
